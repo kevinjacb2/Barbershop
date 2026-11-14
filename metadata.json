@@ -1,0 +1,6 @@
+{
+  "name": "Angeelako Barber Shop — Annerley Studio & Online Booking",
+  "description": "Official booking, lookbook portfolio, and barber studio management platform for Angeelako Barber Shop PTY LTD at Shop 11/478 Ipswich Rd, Annerley QLD 4103.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
