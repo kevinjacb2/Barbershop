@@ -1,27 +1,30 @@
+/* Layer order: the kit (tasteskill's system) sits above Tailwind's reset but below its utilities, so the
+   storefront takes the kit's look while the booking and admin windows keep their Tailwind classes. */
+@layer theme, base, kit, components, utilities;
+
 @import "tailwindcss";
+@import "./kit/system.css" layer(kit);
+@import "./kit/cards.css" layer(kit);
+@import "./kit/motion.css" layer(kit);
+@import "./kit/layout.css" layer(kit);
+@import "./kit/page.css" layer(kit);
+
 @custom-variant dark (&:where(.dark, .dark *));
 
-@layer base {
-  :root {
-    --font-display: 'Oswald', sans-serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-  }
-
-  body {
-    font-family: var(--font-sans);
-    background-color: #09090B;
-    color: #FAFAFA;
-    overflow-x: hidden;
-  }
-
-  h1, h2, h3, .font-display {
-    font-family: var(--font-display);
-  }
-
-  .font-mono-tabular {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-  }
+/* the client asked for blue and black: start.mjs brand --bg "#0a0c10" --ink "#f1f4f8" --accent "#2f6fed" --surface "#141922" */
+:root {
+  --p-bg: #0a0c10; --p-surface: #141922; --p-ink: #f1f4f8; --p-muted: #87898e;
+  --p-accent: #2f6fed; --p-accent-ink: #ffffff; --p-action: #2f6fed; --p-action-ink: #ffffff;
+  --p-inv-bg: #f1f4f8; --p-inv-surface: #dee1e5; --p-inv-ink: #0a0c10; --p-inv-muted: #56595d;
+  --p-inv-accent: #2f6fed; --p-inv-accent-ink: #ffffff; --p-inv-action: #2f6fed; --p-inv-action-ink: #ffffff;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
 }
 
+/* the booking and admin windows still use these helpers */
+@layer base {
+  .font-display { font-family: var(--font-display); }
+  .font-mono-tabular { font-variant-numeric: tabular-nums; }
+}
