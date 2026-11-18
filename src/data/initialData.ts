@@ -7,13 +7,11 @@ import {
 } from '../types/barber';
 
 // Imported so Vite bundles them: the old '/src/assets/...' strings only worked on the dev server.
-import heroStudioImage from '../assets/images/hero_barber_studio_1794480944926.jpg';
 import cutSkinFadeImage from '../assets/images/cut_skin_fade_1794480945576.jpg';
 import cutZeroBuzzImage from '../assets/images/cut_zero_buzz_1794480945766.jpg';
 import cutScissorClassicImage from '../assets/images/cut_scissor_classic_1794480947176.jpg';
 import cutBeardSculptImage from '../assets/images/cut_beard_sculpt_1794480948039.jpg';
 
-export const HERO_STUDIO_IMAGE = heroStudioImage;
 export const CUT_SKIN_FADE_IMAGE = cutSkinFadeImage;
 export const CUT_ZERO_BUZZ_IMAGE = cutZeroBuzzImage;
 export const CUT_SCISSOR_CLASSIC_IMAGE = cutScissorClassicImage;
@@ -205,7 +203,7 @@ export const INITIAL_BARBERS: BarberProfile[] = [
     experienceYears: 12,
     specialties: ['Skin Fades', 'Razor Line-Ups', 'Beard Sculpting'],
     bio: 'Lead master barber at Shop 11 Ipswich Rd. Known across Annerley and South Brisbane for surgical skin fades and crisp straight-razor geometry.',
-    avatarUrl: HERO_STUDIO_IMAGE,
+    avatarUrl: CUT_SKIN_FADE_IMAGE,
     workingDays: [
       'Monday',
       'Wednesday',
@@ -290,17 +288,6 @@ export const INITIAL_PORTFOLIO: PortfolioPhoto[] = [
     durationLabel: '20 min',
     dateLabel: 'Ipswich Rd Studio',
     featuredSpan: true,
-  },
-  {
-    id: 'port-5',
-    title: 'Chairside Foil Blend & Precision Contour',
-    category: 'Skin Fades',
-    imageUrl: HERO_STUDIO_IMAGE,
-    barberName: 'Angeelako',
-    serviceName: 'Skin Fade',
-    durationLabel: '40 min',
-    dateLabel: 'Live Studio Session',
-    featuredSpan: false,
   },
 ];
 
