@@ -16,13 +16,13 @@ import {
 } from 'lucide-react';
 import { formatTime12h, useShop } from '../context/ShopContext';
 import {
-  BookingStatus,
   DayOfWeek,
   PortfolioCategory,
   ServiceCategory,
   ShopStatusMode,
 } from '../types/barber';
 import { CUT_SKIN_FADE_IMAGE } from '../data/initialData';
+import { BookingManager } from './BookingManager';
 
 interface AdminModalProps {
   isOpen: boolean;
@@ -62,7 +62,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
     addBarber,
     addPortfolioPhoto,
     deletePortfolioPhoto,
-    updateBookingStatus,
     resetToFactoryDefaults,
   } = useShop();
 
@@ -213,7 +212,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div className="tw-window fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
       <div className="relative w-full max-w-5xl bg-[#121215] border border-zinc-700 my-8 overflow-hidden">
         {/* Top Admin Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-[#09090B] border-b border-zinc-800">
@@ -410,7 +409,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                 }`}
               >
                 <Calendar className="w-4 h-4" />
-                <span>Bookings &amp; Deposits ({bookings.length})</span>
+                <span>Booking Management ({bookings.length})</span>
               </button>
             </div>
 
@@ -1067,99 +1066,8 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                 </div>
               )}
 
-              {/* TAB 5: APPOINTMENTS & DEPOSITS LEDGER */}
-              {activeTab === 'bookings' && (
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h4 className="font-display text-lg font-bold text-zinc-50">
-                      Customer Bookings &amp; Online Deposit Ledger
-                    </h4>
-                    <p className="text-xs font-mono-tabular text-zinc-400">
-                      Total Deposits Collected: $
-                      {bookings
-                        .filter((b) => b.status !== 'cancelled')
-                        .reduce((acc, b) => acc + b.depositPaidAud, 0)}
-                      .00 AUD
-                    </p>
-                  </div>
-
-                  {bookings.length === 0 ? (
-                    <div className="p-8 border border-zinc-800 bg-zinc-950 text-center text-xs text-zinc-400">
-                      No customer appointments recorded yet.
-                    </div>
-                  ) : (
-                    <div className="divide-y divide-zinc-800 border border-zinc-800 bg-zinc-950">
-                      {bookings.map((bk) => (
-                        <div
-                          key={bk.id}
-                          className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
-                        >
-                          <div className="space-y-1">
-                            <div className="flex flex-wrap items-center gap-2 text-xs font-mono-tabular">
-                              <span className="text-blue-400 font-bold">
-                                {bk.referenceCode}
-                              </span>
-                              <span aria-hidden="true">·</span>
-                              <span className="text-zinc-200 font-semibold">
-                                {bk.date} at {formatTime12h(bk.timeSlot)}
-                              </span>
-                              <span aria-hidden="true">·</span>
-                              <span className="text-zinc-400">
-                                Barber: {bk.barberName}
-                              </span>
-                            </div>
-
-                            <p className="text-sm font-semibold text-zinc-100">
-                              {bk.clientName} ·{' '}
-                              <span className="font-mono-tabular text-zinc-300">
-                                {bk.clientPhone}
-                              </span>
-                            </p>
-
-                            <p className="text-xs text-zinc-400">
-                              Services: {bk.serviceNames.join(' + ')} (
-                              {bk.totalDurationMinutes}m)
-                              {bk.clientNotes ? ` · Note: "${bk.clientNotes}"` : ''}
-                            </p>
-                          </div>
-
-                          <div className="flex flex-wrap items-center gap-3 shrink-0">
-                            <div className="text-right font-mono-tabular text-xs">
-                              <div className="text-emerald-400">
-                                Deposit Paid: ${bk.depositPaidAud}
-                              </div>
-                              <div className="text-zinc-300">
-                                Balance In-Shop: ${bk.balanceDueInShopAud}
-                              </div>
-                            </div>
-
-                            <select
-                              value={bk.status}
-                              onChange={(e) => {
-                                updateBookingStatus(
-                                  bk.id,
-                                  e.target.value as BookingStatus
-                                );
-                                showToast(
-                                  `Updated ${bk.referenceCode} status to ${e.target.value}.`
-                                );
-                              }}
-                              className="px-3 py-2 bg-[#121215] border border-zinc-700 text-xs font-mono-tabular text-zinc-100"
-                            >
-                              <option value="confirmed">Confirmed</option>
-                              <option value="checked-in">Checked In</option>
-                              <option value="completed">
-                                Completed (Balance Paid)
-                              </option>
-                              <option value="cancelled">Cancelled</option>
-                            </select>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
+              {/* TAB 5: BOOKING MANAGEMENT */}
+              {activeTab === 'bookings' && <BookingManager onToast={showToast} />}
             </div>
           </div>
         )}

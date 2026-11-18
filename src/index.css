@@ -28,3 +28,18 @@
   .font-display { font-family: var(--font-display); }
   .font-mono-tabular { font-variant-numeric: tabular-nums; }
 }
+
+/* The kit's .grid is a 12-column page grid that forces every child to full width.
+   The booking and admin windows use Tailwind's own `grid` class, so undo the kit's
+   version inside them. This sits above the kit layer and below Tailwind utilities,
+   so classes like grid-cols-3 and gap-2 still win. */
+@layer components {
+  .tw-window .grid {
+    grid-template-columns: none;
+    column-gap: 0;
+    row-gap: 0;
+  }
+  .tw-window .grid > * {
+    grid-column: auto;
+  }
+}

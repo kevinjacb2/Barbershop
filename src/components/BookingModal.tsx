@@ -255,7 +255,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div className="tw-window fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
       <div className="relative w-full max-w-3xl bg-[#121215] border border-zinc-700 my-8 overflow-hidden">
         {/* Top Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-[#09090B] border-b border-zinc-800">

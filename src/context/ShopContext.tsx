@@ -94,6 +94,8 @@ interface ShopContextValue {
     >
   ) => BookingRecord;
   updateBookingStatus: (id: string, status: BookingStatus) => void;
+  updateBooking: (id: string, updates: Partial<BookingRecord>) => void;
+  deleteBooking: (id: string) => void;
   getAvailableSlotsForDate: (
     dateStr: string,
     barberIdOrAny: string
@@ -442,6 +444,16 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({
     );
   };
 
+  const updateBooking = (id: string, updates: Partial<BookingRecord>) => {
+    setBookings((prev) =>
+      prev.map((bk) => (bk.id === id ? { ...bk, ...updates, id: bk.id } : bk))
+    );
+  };
+
+  const deleteBooking = (id: string) => {
+    setBookings((prev) => prev.filter((bk) => bk.id !== id));
+  };
+
   const resetToFactoryDefaults = () => {
     setShopConfig(INITIAL_SHOP_CONFIG);
     setServices(INITIAL_SERVICES);
@@ -481,6 +493,8 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({
         deletePortfolioPhoto,
         createBooking,
         updateBookingStatus,
+        updateBooking,
+        deleteBooking,
         getAvailableSlotsForDate,
         resetToFactoryDefaults,
       }}
