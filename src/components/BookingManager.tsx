@@ -156,28 +156,29 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onToast }) => {
     return groups;
   }, [filtered]);
 
-  // ---- Slots for edit form (keep the booking's own slot available) ----
+  // ---- Slots for edit form (the booking being edited doesn't block itself) ----
   const editSlots = useMemo(() => {
     if (!editDraft || !editingId) return [];
     const original = bookings.find((b) => b.id === editingId);
-    const slots = getAvailableSlotsForDate(editDraft.date, editDraft.barberId).map(
-      (s) => s.timeSlot
-    );
-    if (
-      original &&
-      original.date === editDraft.date &&
-      original.barberId === editDraft.barberId &&
-      !slots.includes(original.timeSlot)
-    ) {
-      slots.push(original.timeSlot);
-      slots.sort();
-    }
-    return slots;
+    return getAvailableSlotsForDate(
+      editDraft.date,
+      editDraft.barberId,
+      original?.totalDurationMinutes || 30,
+      editingId
+    ).map((s) => s.timeSlot);
   }, [editDraft, editingId, bookings, getAvailableSlotsForDate]);
 
+  const newDuration = useMemo(
+    () =>
+      services
+        .filter((s) => newServiceIds.includes(s.id))
+        .reduce((acc, s) => acc + s.durationMinutes, 0) || 30,
+    [services, newServiceIds]
+  );
+
   const newSlots = useMemo(
-    () => getAvailableSlotsForDate(newDate, newBarberId),
-    [newDate, newBarberId, getAvailableSlotsForDate]
+    () => getAvailableSlotsForDate(newDate, newBarberId, newDuration),
+    [newDate, newBarberId, newDuration, getAvailableSlotsForDate]
   );
 
   // ---- Actions ----
