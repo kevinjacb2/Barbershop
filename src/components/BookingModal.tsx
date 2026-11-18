@@ -132,8 +132,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   // Available slots for selectedDate + selectedBarberId
   const availableSlots = useMemo(() => {
     if (!selectedDate) return [];
-    return getAvailableSlotsForDate(selectedDate, selectedBarberId);
-  }, [selectedDate, selectedBarberId, getAvailableSlotsForDate]);
+    const duration = services
+      .filter((s) => selectedServiceIds.includes(s.id))
+      .reduce((acc, s) => acc + s.durationMinutes, 0);
+    return getAvailableSlotsForDate(selectedDate, selectedBarberId, duration || 30);
+  }, [selectedDate, selectedBarberId, selectedServiceIds, services, getAvailableSlotsForDate]);
 
   useEffect(() => {
     if (

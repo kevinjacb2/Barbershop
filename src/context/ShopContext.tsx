@@ -98,7 +98,9 @@ interface ShopContextValue {
   deleteBooking: (id: string) => void;
   getAvailableSlotsForDate: (
     dateStr: string,
-    barberIdOrAny: string
+    barberIdOrAny: string,
+    durationMinutes?: number,
+    excludeBookingId?: string
   ) => { timeSlot: string; availableBarberIds: string[] }[];
   resetToFactoryDefaults: () => void;
 }
@@ -366,7 +368,9 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const getAvailableSlotsForDate = (
     dateStr: string,
-    barberIdOrAny: string
+    barberIdOrAny: string,
+    durationMinutes: number = 30,
+    excludeBookingId?: string
   ): { timeSlot: string; availableBarberIds: string[] }[] => {
     const dayName = getDayNameFromDateString(dateStr);
     const daySchedule = shopConfig.tradingHours.find((d) => d.day === dayName);
@@ -384,32 +388,40 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({
       return [];
     }
 
+    // Book in whole 30-min blocks so a 35-min cut holds two slots
+    const blockMinutes = Math.max(30, Math.ceil(durationMinutes / 30) * 30);
     const shopOpenMin = timeToMinutes(daySchedule.openTime);
     const shopCloseMin = timeToMinutes(daySchedule.closeTime);
+
+    // Existing non-cancelled bookings on this date, as [start, end) ranges per barber
+    const busyByBarber = new Map<string, { start: number; end: number }[]>();
+    bookings.forEach((bk) => {
+      if (bk.status === 'cancelled' || bk.date !== dateStr) return;
+      if (excludeBookingId && bk.id === excludeBookingId) return;
+      const start = timeToMinutes(bk.timeSlot);
+      const end =
+        start + Math.max(30, Math.ceil((bk.totalDurationMinutes || 30) / 30) * 30);
+      const list = busyByBarber.get(bk.barberId) || [];
+      list.push({ start, end });
+      busyByBarber.set(bk.barberId, list);
+    });
+
     const results: { timeSlot: string; availableBarberIds: string[] }[] = [];
 
-    // Generate 30-min intervals up to 30 mins before closing
-    for (let t = shopOpenMin; t <= shopCloseMin - 30; t += 30) {
-      const slotStr = minutesToTime(t);
+    for (let t = shopOpenMin; t + blockMinutes <= shopCloseMin; t += 30) {
+      const slotEnd = t + blockMinutes;
       const freeBarbers = activeBarbersForDay.filter((b) => {
         const bStart = timeToMinutes(b.shiftStart);
         const bEnd = timeToMinutes(b.shiftEnd);
-        if (t < bStart || t > bEnd - 30) return false;
+        if (t < bStart || slotEnd > bEnd) return false;
 
-        // Check if this barber already has a non-cancelled booking at this date + timeSlot
-        const isTaken = bookings.some(
-          (bk) =>
-            bk.status !== 'cancelled' &&
-            bk.date === dateStr &&
-            bk.timeSlot === slotStr &&
-            bk.barberId === b.id
-        );
-        return !isTaken;
+        const busy = busyByBarber.get(b.id) || [];
+        return !busy.some((r) => t < r.end && slotEnd > r.start);
       });
 
       if (freeBarbers.length > 0) {
         results.push({
-          timeSlot: slotStr,
+          timeSlot: minutesToTime(t),
           availableBarberIds: freeBarbers.map((fb) => fb.id),
         });
       }
