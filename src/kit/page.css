@@ -1,0 +1,76 @@
+/* Page CSS for Angeelako (tasteskill: only what the kit lacks). The kit's own files sit beside this one
+   and are left as shipped. */
+
+.stack-4 { display: grid; gap: var(--s-4); align-content: start; }
+
+/* the booking and admin windows (in #root) open above the fixed header and the phone bar */
+#root { position: relative; z-index: 100; }
+
+/* an opening time never breaks from its range ("9 am to 5 pm" on one line) */
+.hours dd { white-space: nowrap; }
+
+/* the dealt "address" type moment, under the visit h2 (sections.md section 4) */
+.type-moment { font: var(--display-weight) clamp(48px, 7vw, 104px)/1.02 var(--font-display); letter-spacing: -0.03em; margin-bottom: var(--s-7); }
+.type-moment a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.12em; text-decoration-thickness: 2px; transition: text-decoration-color var(--dur, .2s) var(--ease, ease); }
+.type-moment a:hover { text-decoration-color: currentColor; }
+@media (max-width: 639px) { .type-moment { margin-bottom: var(--s-5); } }
+
+.visit__head [data-status="open"]::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--s-2); border-radius: 999px; background: #2f7a4a; vertical-align: 0.05em; }
+
+/* a link that is a phone number: no arrow */
+.link--plain::after { content: none; }
+
+/* head row: the line and its link at the right, on the h2's baseline */
+.head-aside { margin: 0; max-width: 46ch; color: var(--ink); }
+
+/* prices: two groups of rows, then the pair of photographs, tops level with the group labels */
+.price-group > .t-label { margin-bottom: var(--s-3); }
+.prices .rows > li > p { margin: 0; }
+.photo-link { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.photo-link > img { display: block; }
+.price-photo { overflow: clip; }
+
+/* barbers: the rows' action is a text link */
+.barbers .rows__value .link { font-size: var(--t-body); background: none; border: 0; padding: 0; cursor: pointer; }
+.barbers .btn-row { margin-top: var(--s-6); align-items: center; }
+.barbers .btn-row > p { margin: 0; }
+.lookup { margin-top: var(--s-6); display: grid; gap: var(--s-2); max-width: 420px; }
+.lookup label { font-size: 14px; font-weight: 500; }
+.lookup input { height: 48px; padding: 0 var(--s-4); font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+.lookup input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.lookup__results { margin-top: var(--s-4); }
+.lookup__results .link { background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* footer */
+.footer__address a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.12em; }
+.footer__address a:hover { text-decoration-color: currentColor; }
+.footer__nav { display: flex; gap: var(--s-5); margin-top: var(--s-6); flex-wrap: wrap; }
+.footer__nav a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; }
+.footer__nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.footer__login { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+.footer__login:hover { text-decoration-color: currentColor; }
+
+/* the head row as a grid: the h2 on the left line, its line and link from the split line (x 732) */
+.section-head.head-row { max-width: none; align-items: end; column-gap: var(--s-5); }
+@media (max-width: 639px) { .section-head.head-row { column-gap: var(--s-3); } }
+.section-head.head-row > * { margin: 0; }
+
+/* photograph ratios (--pl-r: width over height) */
+.price-photo { --pl-r: 0.8; }
+.barbers-photo { --pl-r: 1.3333; }
+
+/* tablet, held upright: the groups two-up, the photographs two-up at 3:2 so the prices stay one screen;
+   the barbers run two screens with the photograph square under the list */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .prices > .span-3 { grid-column: auto / span 6; }
+  .price-photo { --pl-r: 1.5; }
+  #barbers { --h: 2; }
+  .barbers-photo { --pl-r: 1; }
+}
+/* phone: one column; the visit, prices and barbers each take two phone screens */
+@media (max-width: 639px) {
+  .prices > .span-3 { grid-column: 1 / -1; }
+  .prices > .price-photo { grid-column: auto / span 6; }
+  #visit, #prices, #barbers { --hm: 2; }
+  .barbers-photo { --pl-r: 0.8; }
+}

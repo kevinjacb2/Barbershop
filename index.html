@@ -1,21 +1,42 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en-AU" data-type="place" data-radius="soft" data-buttons="arrow" data-motion data-tone="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Angeelako Barber Shop — Annerley Studio & Online Booking</title>
-    <meta name="description" content="Official booking, lookbook portfolio, and barber studio management platform for Angeelako Barber Shop PTY LTD at Shop 11/478 Ipswich Rd, Annerley QLD 4103." />
-    <meta property="og:title" content="Angeelako Barber Shop — Annerley Studio & Online Booking" />
-    <meta property="og:description" content="Official booking, lookbook portfolio, and barber studio management platform for Angeelako Barber Shop PTY LTD at Shop 11/478 Ipswich Rd, Annerley QLD 4103." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Angeelako Barber Shop: barber on Ipswich Road, Annerley</title>
+    <meta name="description" content="Skin fades, scissor cuts, beard trims and razor shaves in Annerley, Brisbane. Book a chair online with a $15 deposit and pay the rest in the shop." />
     <meta property="og:type" content="website" />
+    <meta property="og:title" content="Angeelako Barber Shop: barber on Ipswich Road, Annerley" />
+    <meta property="og:description" content="Skin fades, scissor cuts and razor shaves in Annerley. Book a chair online with a $15 deposit." />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0a0c10" />
+    <!-- <link rel="canonical" href="https://[the shop's domain]/"> once the domain is known -->
+    <meta name="site-kind" content="other" />
+    <meta name="page-type" content="place" />
+    <meta name="page-kind" content="place" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet" />
+    <!-- the hero's entrance: the words wait for motion.js, the 700ms mark shows them if the script is late -->
+    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    <!-- the one dealt moment (picture-develops on the booking photograph) -->
+    <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    <link rel="modulepreload" href="/kit/moments/moments.js" />
+    <link rel="modulepreload" href="/kit/moments/lib.js" />
+    <link rel="modulepreload" href="/kit/moments/picture-develops/moment.js" />
   </head>
-  <body class="bg-[#09090B] text-[#FAFAFA] antialiased selection:bg-amber-500 selection:text-zinc-950">
+  <body>
+    <!-- type: place (a barber shop people walk into on Ipswich Road)
+         palette: the client asked for blue and black (start.mjs brand, black ground, blue accent), type instrument-sans, hero place (printed), nav nav-split,
+               footer footer-visit, rhythm surface-pairs (prices on the --g-alt band), buttons arrow, mark dots,
+               offer composition strip, re-dealt to pair (three cut photographs left, not four),
+               place composition: not used (no photographs left for a section of the shop),
+               type moment address, rooms: not used,
+               close close-photo, re-dealt to close-word's head row without the name (no unused photograph left)
+         moments: picture-develops on the booking section's photograph
+         screens: hero 1, visit 1, prices 1, barbers 1, footer.closing 1 -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

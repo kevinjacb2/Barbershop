@@ -29,7 +29,7 @@ const STATUS_LABELS: Record<BookingStatus, string> = {
 };
 
 const STATUS_STYLES: Record<BookingStatus, string> = {
-  confirmed: 'border-amber-500/50 text-amber-300 bg-amber-500/10',
+  confirmed: 'border-blue-500/50 text-blue-300 bg-blue-500/10',
   'checked-in': 'border-sky-500/50 text-sky-300 bg-sky-500/10',
   completed: 'border-emerald-500/50 text-emerald-300 bg-emerald-500/10',
   cancelled: 'border-rose-500/50 text-rose-300 bg-rose-500/10',
@@ -59,7 +59,7 @@ function csvCell(value: string | number): string {
 }
 
 const inputCls =
-  'w-full px-3 py-2 bg-[#121215] border border-zinc-700 text-xs font-mono-tabular text-zinc-100 focus:outline-none focus:border-amber-500';
+  'w-full px-3 py-2 bg-[#121215] border border-zinc-700 text-xs font-mono-tabular text-zinc-100 focus:outline-none focus:border-blue-500';
 const labelCls = 'block text-[11px] uppercase tracking-wider text-zinc-500 mb-1';
 
 export const BookingManager: React.FC<BookingManagerProps> = ({ onToast }) => {
@@ -350,7 +350,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onToast }) => {
               setShowNewForm((v) => !v);
               setNewError('');
             }}
-            className="px-3 py-2 text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-zinc-950 flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-2 text-xs font-semibold bg-blue-500 hover:bg-blue-400 text-zinc-950 flex items-center gap-1.5 cursor-pointer"
           >
             {showNewForm ? <X className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
             {showNewForm ? 'Close' : 'Walk-in / Phone Booking'}
@@ -379,7 +379,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onToast }) => {
       {showNewForm && (
         <form
           onSubmit={handleCreate}
-          className="p-4 border border-amber-500/40 bg-zinc-950 space-y-4"
+          className="p-4 border border-blue-500/40 bg-zinc-950 space-y-4"
         >
           <p className="text-xs text-zinc-400">
             For walk-ins and phone bookings. No deposit is taken, so the full price is due in
@@ -414,7 +414,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onToast }) => {
                       }
                       className={`px-2.5 py-1.5 text-xs border cursor-pointer ${
                         on
-                          ? 'border-amber-500 text-amber-300 bg-amber-500/10'
+                          ? 'border-blue-500 text-blue-300 bg-blue-500/10'
                           : 'border-zinc-700 text-zinc-400 hover:border-zinc-500'
                       }`}
                     >
@@ -483,7 +483,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onToast }) => {
 
           <button
             type="submit"
-            className="px-4 py-2 text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-zinc-950 cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold bg-blue-500 hover:bg-blue-400 text-zinc-950 cursor-pointer"
           >
             Add booking
           </button>
@@ -500,7 +500,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onToast }) => {
               onClick={() => setDateView(v.key)}
               className={`px-3 py-1.5 text-xs border cursor-pointer ${
                 dateView === v.key
-                  ? 'border-amber-500 text-amber-300 bg-amber-500/10'
+                  ? 'border-blue-500 text-blue-300 bg-blue-500/10'
                   : 'border-zinc-800 text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -566,7 +566,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onToast }) => {
                 <h5 className="text-sm font-semibold text-zinc-200">
                   {formatDateHeading(g.date)}
                   {g.date === today && (
-                    <span className="ml-2 text-[11px] text-amber-400 uppercase tracking-wider">
+                    <span className="ml-2 text-[11px] text-blue-400 uppercase tracking-wider">
                       Today
                     </span>
                   )}
@@ -587,7 +587,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onToast }) => {
                             <span className="text-zinc-50 font-bold text-sm">
                               {formatTime12h(bk.timeSlot)}
                             </span>
-                            <span className="text-amber-400">{bk.referenceCode}</span>
+                            <span className="text-blue-400">{bk.referenceCode}</span>
                             <span
                               className={`px-2 py-0.5 border text-[11px] ${STATUS_STYLES[bk.status]}`}
                             >
@@ -603,7 +603,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onToast }) => {
                             {bk.clientName} ·{' '}
                             <a
                               href={`tel:${bk.clientPhone.replace(/\s/g, '')}`}
-                              className="font-mono-tabular text-zinc-300 hover:text-amber-300"
+                              className="font-mono-tabular text-zinc-300 hover:text-blue-300"
                             >
                               {bk.clientPhone}
                             </a>
@@ -758,7 +758,7 @@ export const BookingManager: React.FC<BookingManagerProps> = ({ onToast }) => {
                             <button
                               type="button"
                               onClick={() => saveEdit(bk)}
-                              className="px-3 py-2 text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-zinc-950 flex items-center gap-1.5 cursor-pointer"
+                              className="px-3 py-2 text-xs font-semibold bg-blue-500 hover:bg-blue-400 text-zinc-950 flex items-center gap-1.5 cursor-pointer"
                             >
                               <Save className="w-3.5 h-3.5" />
                               Save changes

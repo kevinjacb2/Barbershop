@@ -255,12 +255,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div className="tw-window fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
       <div className="relative w-full max-w-3xl bg-[#121215] border border-zinc-700 my-8 overflow-hidden">
         {/* Top Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-[#09090B] border-b border-zinc-800">
           <div>
-            <p className="text-xs font-mono-tabular text-amber-500">
+            <p className="text-xs font-mono-tabular text-blue-500">
               {shopConfig.legalName} · ONLINE BOOKING
             </p>
             <h2 className="font-display text-xl font-bold text-zinc-50">
@@ -290,7 +290,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               onClick={() => setStep(1)}
               className={`py-3 px-4 text-left border-r border-zinc-800 transition-colors cursor-pointer ${
                 step === 1
-                  ? 'bg-amber-500/15 text-amber-400 font-semibold'
+                  ? 'bg-blue-500/15 text-blue-400 font-semibold'
                   : 'text-zinc-400'
               }`}
             >
@@ -302,7 +302,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               onClick={() => setStep(2)}
               className={`py-3 px-4 text-left border-r border-zinc-800 transition-colors ${
                 step === 2
-                  ? 'bg-amber-500/15 text-amber-400 font-semibold'
+                  ? 'bg-blue-500/15 text-blue-400 font-semibold'
                   : 'text-zinc-400'
               }`}
             >
@@ -316,7 +316,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               onClick={() => setStep(3)}
               className={`py-3 px-4 text-left transition-colors ${
                 step === 3
-                  ? 'bg-amber-500/15 text-amber-400 font-semibold'
+                  ? 'bg-blue-500/15 text-blue-400 font-semibold'
                   : 'text-zinc-400'
               }`}
             >
@@ -350,14 +350,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       onClick={() => toggleService(srv.id)}
                       className={`p-4 text-left border transition-colors flex flex-col justify-between gap-3 cursor-pointer ${
                         isChecked
-                          ? 'border-amber-500 bg-amber-500/10'
+                          ? 'border-blue-500 bg-blue-500/10'
                           : 'border-zinc-800 bg-zinc-950/70 hover:border-zinc-700'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3 w-full">
                         <div>
                           <p className="font-display text-base font-bold text-zinc-50">
-                            <span className="font-mono-tabular text-amber-500 mr-1.5 text-xs">
+                            <span className="font-mono-tabular text-blue-500 mr-1.5 text-xs">
                               {srv.indexNumber}.
                             </span>
                             {srv.name}
@@ -381,7 +381,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         <span
                           className={
                             isChecked
-                              ? 'text-amber-400 font-semibold flex items-center gap-1'
+                              ? 'text-blue-400 font-semibold flex items-center gap-1'
                               : 'text-zinc-500'
                           }
                         >
@@ -415,7 +415,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     onClick={() => setSelectedBarberId('any')}
                     className={`p-3.5 text-left border transition-colors cursor-pointer ${
                       selectedBarberId === 'any'
-                        ? 'border-amber-500 bg-amber-500/10'
+                        ? 'border-blue-500 bg-blue-500/10'
                         : 'border-zinc-800 bg-zinc-950 hover:border-zinc-700'
                     }`}
                   >
@@ -423,7 +423,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       <span className="font-display text-base font-bold text-zinc-50">
                         Any Available Barber
                       </span>
-                      <span className="text-xs font-mono-tabular text-amber-400">
+                      <span className="text-xs font-mono-tabular text-blue-400">
                         Fastest Slot
                       </span>
                     </div>
@@ -442,7 +442,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         onClick={() => setSelectedBarberId(b.id)}
                         className={`p-3.5 text-left border transition-colors cursor-pointer ${
                           isSelected
-                            ? 'border-amber-500 bg-amber-500/10'
+                            ? 'border-blue-500 bg-blue-500/10'
                             : 'border-zinc-800 bg-zinc-950 hover:border-zinc-700'
                         }`}
                       >
@@ -484,7 +484,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         onClick={() => setSelectedDate(d.dateStr)}
                         className={`p-2.5 text-center border transition-colors cursor-pointer ${
                           isSelected
-                            ? 'border-amber-500 bg-amber-500 text-zinc-950 font-semibold'
+                            ? 'border-blue-500 bg-blue-500 text-zinc-950 font-semibold'
                             : isShopClosedDay
                             ? 'border-zinc-800/60 bg-zinc-950/40 text-zinc-600'
                             : 'border-zinc-800 bg-zinc-950 text-zinc-200 hover:border-zinc-600'
@@ -515,7 +515,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 {availableSlots.length === 0 ? (
                   <div className="p-6 border border-zinc-800 bg-zinc-950 text-center space-y-2">
-                    <Clock className="w-6 h-6 text-amber-500 mx-auto" />
+                    <Clock className="w-6 h-6 text-blue-500 mx-auto" />
                     <p className="text-sm font-medium text-zinc-200">
                       No open slots on {selectedDate} (
                       {getDayNameFromDateString(selectedDate)}).
@@ -536,7 +536,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           onClick={() => setSelectedTimeSlot(slot.timeSlot)}
                           className={`py-2.5 px-3 border text-xs font-mono-tabular transition-colors cursor-pointer ${
                             isChosen
-                              ? 'border-amber-500 bg-amber-500 text-zinc-950 font-bold'
+                              ? 'border-blue-500 bg-blue-500 text-zinc-950 font-bold'
                               : 'border-zinc-800 bg-zinc-950 text-zinc-200 hover:border-zinc-600'
                           }`}
                         >
@@ -566,10 +566,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
 
                 <div>
-                  <p className="text-xs text-amber-400 font-medium">
+                  <p className="text-xs text-blue-400 font-medium">
                     Fixed Deposit Due Now
                   </p>
-                  <p className="font-mono-tabular text-xl font-bold text-amber-400">
+                  <p className="font-mono-tabular text-xl font-bold text-blue-400">
                     ${depositAud}.00 AUD
                   </p>
                   <p className="text-[11px] text-zinc-400">
@@ -599,7 +599,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               {/* Client Details */}
               <div className="space-y-4">
                 <h3 className="font-display text-base font-bold text-zinc-100 flex items-center gap-2">
-                  <User className="w-4 h-4 text-amber-500" />
+                  <User className="w-4 h-4 text-blue-500" />
                   <span>Your Contact Details</span>
                 </h3>
 
@@ -614,7 +614,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
                       placeholder="e.g. Jordan Vance"
-                      className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm text-zinc-100 focus:outline-none focus:border-amber-500"
+                      className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm text-zinc-100 focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <div>
@@ -627,7 +627,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       value={clientPhone}
                       onChange={(e) => setClientPhone(e.target.value)}
                       placeholder="e.g. 0421 904 118"
-                      className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm text-zinc-100 font-mono-tabular focus:outline-none focus:border-amber-500"
+                      className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm text-zinc-100 font-mono-tabular focus:outline-none focus:border-blue-500"
                     />
                   </div>
                 </div>
@@ -641,7 +641,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     value={clientNotes}
                     onChange={(e) => setClientNotes(e.target.value)}
                     placeholder="e.g. Mid skin fade, keep bulk on crown"
-                    className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm text-zinc-100 focus:outline-none focus:border-amber-500"
+                    className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm text-zinc-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
               </div>
@@ -650,13 +650,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="space-y-4 pt-4 border-t border-zinc-800">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-display text-base font-bold text-zinc-100 flex items-center gap-2">
-                    <CreditCard className="w-4 h-4 text-amber-500" />
+                    <CreditCard className="w-4 h-4 text-blue-500" />
                     <span>Fixed Deposit Payment (${depositAud}.00 AUD)</span>
                   </h3>
                   <button
                     type="button"
                     onClick={handleQuickFillDemoPayment}
-                    className="text-xs font-mono-tabular text-amber-400 hover:text-amber-300 underline cursor-pointer"
+                    className="text-xs font-mono-tabular text-blue-400 hover:text-blue-300 underline cursor-pointer"
                   >
                     Auto-fill test card details
                   </button>
@@ -673,7 +673,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       value={cardName}
                       onChange={(e) => setCardName(e.target.value)}
                       placeholder="JORDAN VANCE"
-                      className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm text-zinc-100 focus:outline-none focus:border-amber-500"
+                      className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm text-zinc-100 focus:outline-none focus:border-blue-500"
                     />
                   </div>
 
@@ -687,7 +687,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       value={cardNumber}
                       onChange={(e) => handleFormatCardNumber(e.target.value)}
                       placeholder="4532 •••• •••• 8842"
-                      className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm font-mono-tabular text-zinc-100 focus:outline-none focus:border-amber-500"
+                      className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm font-mono-tabular text-zinc-100 focus:outline-none focus:border-blue-500"
                     />
                   </div>
 
@@ -701,7 +701,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       value={cardExpiry}
                       onChange={(e) => handleFormatExpiry(e.target.value)}
                       placeholder="08/29"
-                      className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm font-mono-tabular text-zinc-100 focus:outline-none focus:border-amber-500"
+                      className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm font-mono-tabular text-zinc-100 focus:outline-none focus:border-blue-500"
                     />
                   </div>
 
@@ -718,7 +718,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         setCardCvc(e.target.value.replace(/\D/g, ''))
                       }
                       placeholder="410"
-                      className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm font-mono-tabular text-zinc-100 focus:outline-none focus:border-amber-500"
+                      className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm font-mono-tabular text-zinc-100 focus:outline-none focus:border-blue-500"
                     />
                   </div>
                 </div>
@@ -746,7 +746,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <button
                   type="submit"
                   disabled={isProcessingPayment}
-                  className="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold tracking-wide transition-colors flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 bg-blue-500 hover:bg-blue-400 text-zinc-950 text-xs font-bold tracking-wide transition-colors flex items-center gap-2 cursor-pointer"
                 >
                   <span>
                     {isProcessingPayment
@@ -795,7 +795,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   </div>
                   <div>
                     <p className="text-xs text-zinc-400">Date &amp; Time</p>
-                    <p className="font-mono-tabular text-amber-400 font-semibold">
+                    <p className="font-mono-tabular text-blue-400 font-semibold">
                       {confirmedBooking.date} at{' '}
                       {formatTime12h(confirmedBooking.timeSlot)}
                     </p>
@@ -825,10 +825,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     </span>
                   </div>
                   <div>
-                    <span className="text-amber-400">
+                    <span className="text-blue-400">
                       Balance Due In-Shop:{' '}
                     </span>
-                    <span className="text-amber-400 font-bold text-sm">
+                    <span className="text-blue-400 font-bold text-sm">
                       ${confirmedBooking.balanceDueInShopAud}.00 AUD
                     </span>
                   </div>
@@ -853,7 +853,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold cursor-pointer"
+                  className="px-6 py-2.5 bg-blue-500 hover:bg-blue-400 text-zinc-950 text-xs font-bold cursor-pointer"
                 >
                   Done · Return to Studio
                 </button>
@@ -869,7 +869,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <span className="text-zinc-400">Total: </span>
               <span className="text-zinc-50 font-bold">${totalPriceAud} AUD</span>
               <span className="text-zinc-500 mx-2">·</span>
-              <span className="text-amber-400 font-semibold">
+              <span className="text-blue-400 font-semibold">
                 ${depositAud} Deposit Now
               </span>
               <span className="text-zinc-500 mx-2">·</span>
@@ -895,7 +895,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   type="button"
                   disabled={selectedServiceIds.length === 0}
                   onClick={() => setStep(2)}
-                  className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 disabled:bg-zinc-800 disabled:text-zinc-500 text-zinc-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 bg-blue-500 hover:bg-blue-400 disabled:bg-zinc-800 disabled:text-zinc-500 text-zinc-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>Choose Barber &amp; Time</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -907,7 +907,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   type="button"
                   disabled={!selectedTimeSlot}
                   onClick={() => setStep(3)}
-                  className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 disabled:bg-zinc-800 disabled:text-zinc-500 text-zinc-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 bg-blue-500 hover:bg-blue-400 disabled:bg-zinc-800 disabled:text-zinc-500 text-zinc-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>Proceed to ${depositAud} Deposit</span>
                   <ArrowRight className="w-3.5 h-3.5" />

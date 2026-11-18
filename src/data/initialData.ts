@@ -6,16 +6,18 @@ import {
   ShopConfig,
 } from '../types/barber';
 
-export const HERO_STUDIO_IMAGE =
-  '/src/assets/images/hero_barber_studio_1794480944926.jpg';
-export const CUT_SKIN_FADE_IMAGE =
-  '/src/assets/images/cut_skin_fade_1794480945576.jpg';
-export const CUT_ZERO_BUZZ_IMAGE =
-  '/src/assets/images/cut_zero_buzz_1794480945766.jpg';
-export const CUT_SCISSOR_CLASSIC_IMAGE =
-  '/src/assets/images/cut_scissor_classic_1794480947176.jpg';
-export const CUT_BEARD_SCULPT_IMAGE =
-  '/src/assets/images/cut_beard_sculpt_1794480948039.jpg';
+// Imported so Vite bundles them: the old '/src/assets/...' strings only worked on the dev server.
+import heroStudioImage from '../assets/images/hero_barber_studio_1794480944926.jpg';
+import cutSkinFadeImage from '../assets/images/cut_skin_fade_1794480945576.jpg';
+import cutZeroBuzzImage from '../assets/images/cut_zero_buzz_1794480945766.jpg';
+import cutScissorClassicImage from '../assets/images/cut_scissor_classic_1794480947176.jpg';
+import cutBeardSculptImage from '../assets/images/cut_beard_sculpt_1794480948039.jpg';
+
+export const HERO_STUDIO_IMAGE = heroStudioImage;
+export const CUT_SKIN_FADE_IMAGE = cutSkinFadeImage;
+export const CUT_ZERO_BUZZ_IMAGE = cutZeroBuzzImage;
+export const CUT_SCISSOR_CLASSIC_IMAGE = cutScissorClassicImage;
+export const CUT_BEARD_SCULPT_IMAGE = cutBeardSculptImage;
 
 export const INITIAL_SHOP_CONFIG: ShopConfig = {
   legalName: 'ANGEELAKO BARBER SHOP PTY LTD',

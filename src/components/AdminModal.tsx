@@ -212,12 +212,12 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div className="tw-window fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
       <div className="relative w-full max-w-5xl bg-[#121215] border border-zinc-700 my-8 overflow-hidden">
         {/* Top Admin Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-[#09090B] border-b border-zinc-800">
           <div>
-            <p className="text-xs font-mono-tabular text-amber-500">
+            <p className="text-xs font-mono-tabular text-blue-500">
               ANGEELAKO BARBER SHOP PTY LTD · STUDIO MANAGEMENT
             </p>
             <h2 className="font-display text-xl font-bold text-zinc-50">
@@ -272,7 +272,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
         {/* Unauthenticated Login Screen */}
         {!isAdminAuthenticated ? (
           <div className="p-8 sm:p-12 max-w-md mx-auto">
-            <div className="flex items-center gap-2.5 text-amber-500 mb-3">
+            <div className="flex items-center gap-2.5 text-blue-500 mb-3">
               <Lock className="w-5 h-5" />
               <span className="text-xs font-mono-tabular font-semibold">
                 OWNER &amp; BARBER LOGIN
@@ -302,7 +302,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm text-zinc-100 focus:outline-none focus:border-amber-500"
+                  className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm text-zinc-100 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -316,7 +316,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter barber4103"
-                  className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm text-zinc-100 focus:outline-none focus:border-amber-500"
+                  className="w-full px-3.5 py-2.5 bg-zinc-950 border border-zinc-700 text-sm text-zinc-100 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -328,14 +328,14 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                     setPassword('barber4103');
                     setLoginError('');
                   }}
-                  className="text-xs font-mono-tabular text-amber-400 hover:text-amber-300 underline cursor-pointer"
+                  className="text-xs font-mono-tabular text-blue-400 hover:text-blue-300 underline cursor-pointer"
                 >
                   Auto-fill Barber Passkey
                 </button>
 
                 <button
                   type="submit"
-                  className="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold tracking-wide cursor-pointer"
+                  className="px-6 py-2.5 bg-blue-500 hover:bg-blue-400 text-zinc-950 text-xs font-bold tracking-wide cursor-pointer"
                 >
                   Unlock Admin Panel
                 </button>
@@ -352,7 +352,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                 onClick={() => setActiveTab('status_hours')}
                 className={`py-3.5 px-4 text-xs font-medium border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === 'status_hours'
-                    ? 'border-amber-500 text-amber-400 font-semibold'
+                    ? 'border-blue-500 text-blue-400 font-semibold'
                     : 'border-transparent text-zinc-400 hover:text-zinc-200'
                 }`}
               >
@@ -365,7 +365,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                 onClick={() => setActiveTab('barbers')}
                 className={`py-3.5 px-4 text-xs font-medium border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === 'barbers'
-                    ? 'border-amber-500 text-amber-400 font-semibold'
+                    ? 'border-blue-500 text-blue-400 font-semibold'
                     : 'border-transparent text-zinc-400 hover:text-zinc-200'
                 }`}
               >
@@ -378,7 +378,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                 onClick={() => setActiveTab('prices')}
                 className={`py-3.5 px-4 text-xs font-medium border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === 'prices'
-                    ? 'border-amber-500 text-amber-400 font-semibold'
+                    ? 'border-blue-500 text-blue-400 font-semibold'
                     : 'border-transparent text-zinc-400 hover:text-zinc-200'
                 }`}
               >
@@ -391,7 +391,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                 onClick={() => setActiveTab('photos')}
                 className={`py-3.5 px-4 text-xs font-medium border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === 'photos'
-                    ? 'border-amber-500 text-amber-400 font-semibold'
+                    ? 'border-blue-500 text-blue-400 font-semibold'
                     : 'border-transparent text-zinc-400 hover:text-zinc-200'
                 }`}
               >
@@ -404,7 +404,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                 onClick={() => setActiveTab('bookings')}
                 className={`py-3.5 px-4 text-xs font-medium border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === 'bookings'
-                    ? 'border-amber-500 text-amber-400 font-semibold'
+                    ? 'border-blue-500 text-blue-400 font-semibold'
                     : 'border-transparent text-zinc-400 hover:text-zinc-200'
                 }`}
               >
@@ -438,7 +438,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                           className={`text-sm font-bold ${
                             shopStatus.isOpen
                               ? 'text-emerald-400'
-                              : 'text-amber-400'
+                              : 'text-blue-400'
                           }`}
                         >
                           {shopStatus.headlineLabel} · {shopStatus.detailLabel}
@@ -481,7 +481,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                             }}
                             className={`p-4 text-left border transition-colors cursor-pointer ${
                               isSelected
-                                ? 'border-amber-500 bg-amber-500/15'
+                                ? 'border-blue-500 bg-blue-500/15'
                                 : 'border-zinc-800 bg-[#121215] hover:border-zinc-700'
                             }`}
                           >
@@ -511,7 +511,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                             )
                           }
                           placeholder="e.g. Opens tomorrow 9 am · Walk-ins welcome"
-                          className="w-full px-3.5 py-2 bg-[#121215] border border-zinc-700 text-sm text-zinc-100 focus:outline-none focus:border-amber-500"
+                          className="w-full px-3.5 py-2 bg-[#121215] border border-zinc-700 text-sm text-zinc-100 focus:outline-none focus:border-blue-500"
                         />
                       </div>
 
@@ -527,7 +527,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                           onChange={(e) =>
                             updateFixedDeposit(Number(e.target.value))
                           }
-                          className="w-full px-3.5 py-2 bg-[#121215] border border-zinc-700 text-sm font-mono-tabular text-zinc-100 focus:outline-none focus:border-amber-500"
+                          className="w-full px-3.5 py-2 bg-[#121215] border border-zinc-700 text-sm font-mono-tabular text-zinc-100 focus:outline-none focus:border-blue-500"
                         />
                       </div>
                     </div>
@@ -565,7 +565,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                                 });
                                 showToast(`Updated ${dayItem.day} status.`);
                               }}
-                              className="accent-amber-500"
+                              className="accent-blue-500"
                             />
                             <span>
                               {dayItem.isClosed ? 'Shop Closed' : 'Shop Open'}
@@ -640,7 +640,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                                   `${barber.name} roster status updated.`
                                 );
                               }}
-                              className="accent-amber-500"
+                              className="accent-blue-500"
                             />
                             <span
                               className={
@@ -707,7 +707,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                                   }
                                   className={`px-3 py-1.5 text-xs font-mono-tabular border transition-colors cursor-pointer ${
                                     isWorking
-                                      ? 'border-amber-500 bg-amber-500 text-zinc-950 font-semibold'
+                                      ? 'border-blue-500 bg-blue-500 text-zinc-950 font-semibold'
                                       : 'border-zinc-800 bg-[#121215] text-zinc-500 hover:text-zinc-300'
                                   }`}
                                 >
@@ -727,7 +727,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                     className="p-5 bg-zinc-950 border border-zinc-800 space-y-4"
                   >
                     <h4 className="font-display text-base font-bold text-zinc-50 flex items-center gap-2">
-                      <Plus className="w-4 h-4 text-amber-500" />
+                      <Plus className="w-4 h-4 text-blue-500" />
                       <span>Add Barber to Studio Roster</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -758,7 +758,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                     </div>
                     <button
                       type="submit"
-                      className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold cursor-pointer"
+                      className="px-4 py-2 bg-blue-500 hover:bg-blue-400 text-zinc-950 text-xs font-bold cursor-pointer"
                     >
                       Add Barber to Roster
                     </button>
@@ -777,7 +777,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                       >
                         <div className="space-y-1 flex-1">
                           <div className="flex items-center gap-2">
-                            <span className="font-mono-tabular text-xs text-amber-500">
+                            <span className="font-mono-tabular text-xs text-blue-500">
                               {srv.indexNumber}.
                             </span>
                             <input
@@ -862,7 +862,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                     className="p-5 bg-zinc-950 border border-zinc-800 space-y-4"
                   >
                     <h4 className="font-display text-base font-bold text-zinc-50 flex items-center gap-2">
-                      <Plus className="w-4 h-4 text-amber-500" />
+                      <Plus className="w-4 h-4 text-blue-500" />
                       <span>Add New Grooming Service</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -915,7 +915,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold cursor-pointer"
+                      className="px-4 py-2 bg-blue-500 hover:bg-blue-400 text-zinc-950 text-xs font-bold cursor-pointer"
                     >
                       Add Service to Price List
                     </button>
@@ -932,7 +932,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                     className="p-5 bg-zinc-950 border border-zinc-800 space-y-4"
                   >
                     <h4 className="font-display text-base font-bold text-zinc-50 flex items-center gap-2">
-                      <Upload className="w-4 h-4 text-amber-500" />
+                      <Upload className="w-4 h-4 text-blue-500" />
                       <span>Upload Recent Haircut Photo to Lookbook</span>
                     </h4>
 
@@ -992,8 +992,8 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                         className="px-3 py-2 bg-[#121215] border border-zinc-700 text-xs text-zinc-100"
                       />
 
-                      <label className="px-3 py-2 bg-[#121215] border border-zinc-700 hover:border-amber-500 text-xs text-zinc-200 flex items-center justify-center gap-2 cursor-pointer">
-                        <Upload className="w-3.5 h-3.5 text-amber-500" />
+                      <label className="px-3 py-2 bg-[#121215] border border-zinc-700 hover:border-blue-500 text-xs text-zinc-200 flex items-center justify-center gap-2 cursor-pointer">
+                        <Upload className="w-3.5 h-3.5 text-blue-500" />
                         <span>Choose Photo File</span>
                         <input
                           type="file"
@@ -1010,14 +1010,14 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose }) => {
                           type="checkbox"
                           checked={photoFeatured}
                           onChange={(e) => setPhotoFeatured(e.target.checked)}
-                          className="accent-amber-500"
+                          className="accent-blue-500"
                         />
                         <span>Feature as wide 2-column Bento showcase card</span>
                       </label>
 
                       <button
                         type="submit"
-                        className="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold cursor-pointer"
+                        className="px-5 py-2 bg-blue-500 hover:bg-blue-400 text-zinc-950 text-xs font-bold cursor-pointer"
                       >
                         Publish Photo to Portfolio
                       </button>
