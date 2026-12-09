@@ -22,7 +22,9 @@ let kitLoaded = false;
 function loadKitScripts() {
   if (kitLoaded) return;
   kitLoaded = true;
-  for (const src of ['/kit/system.js', '/kit/motion/motion.js', '/kit/layout/layout.js']) {
+  // BASE_URL keeps these working when the site lives in a sub-folder (GitHub Pages).
+  for (const path of ['kit/system.js', 'kit/motion/motion.js', 'kit/layout/layout.js']) {
+    const src = import.meta.env.BASE_URL + path;
     const s = document.createElement('script');
     s.type = 'module';
     s.src = src;
